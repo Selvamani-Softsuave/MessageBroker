@@ -1,0 +1,26 @@
+services:
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      SA_PASSWORD: "Password123!"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+
+  servicebus-emulator:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    container_name: servicebus-emulator
+    depends_on:
+      - sqlserver
+    environment:
+      SQL_SERVER: sqlserver
+      SQL_DATABASE: sbemu
+      SQL_USER: sa
+      SQL_PASSWORD: "Password123!"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "5673:5672"
+      - "9354:9354"
+    restart: always
